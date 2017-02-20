@@ -381,7 +381,27 @@
 							</dependency>
 						</dependencies>
 					</plugin>
-				</plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
 				<!-- When invoking 'mvn integration-test', the following alf configs are added to the test war in order to be able to run it seamlessly. NB: the alfresco-global.properties file is filtered with alfresco.db.name 
 					and alf.data.location POM properties as default configuration -->
 				<testResources>
